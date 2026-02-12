@@ -1,0 +1,34 @@
+const mongoose=require('mongoose');
+const messageSchema=new mongoose.Schema({
+    team:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Team",
+        require:true,
+        unique:true
+    },
+    sender:{
+        type:String,
+        required:true,
+        trim:true
+    },
+    senderEmail:{
+        type:String,
+        require:true,
+        trim:true
+    },
+    createdAt:{
+        type:Date,
+        default:Date.now
+    },
+    type:{
+        type:String,
+        enum:["text","System"]
+    },
+    text:{
+        type:String,
+        require:true,
+        trim:true,
+        default:"..."
+    }
+},{timestamps:true});
+module.exports=mongoose.model("Message",messageSchema);
